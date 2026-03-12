@@ -1,48 +1,72 @@
-# Prerequisites
-*.d
-
-# Object files
+# ===========================
+# C build artifacts
+# ===========================
 *.o
-*.ko
-*.obj
-*.elf
-
-# Linker output
-*.ilk
-*.map
-*.exp
-
-# Precompiled Headers
-*.gch
-*.pch
-
-# Libraries
-*.lib
 *.a
-*.la
-*.lo
-
-# Shared objects (inc. Windows DLLs)
-*.dll
 *.so
 *.so.*
 *.dylib
+*.d
+*.ko
+*.obj
+*.elf
+*.lib
+*.la
+*.lo
 
 # Executables
 *.exe
 *.out
 *.app
-*.i*86
-*.x86_64
-*.hex
+s21_matrix_test
 
-# Debug files
+# ===========================
+# Coverage / gcov
+# ===========================
+*.gcov
+*.gcda
+*.gcno
+gcov_report/
+
+# ===========================
+# Debugging
+# ===========================
 *.dSYM/
 *.su
 *.idb
 *.pdb
 
-# Kernel Module Compile Results
+# ===========================
+# Editor / IDE
+# ===========================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# ===========================
+# Build directories
+# ===========================
+build/
+dist/
+
+# ===========================
+# Test output
+# ===========================
+test_results.txt
+*.log
+
+# ===========================
+# Misc
+# ===========================
+*.ilk
+*.map
+*.exp
+*.gch
+*.pch
+*.hex
 *.mod*
 *.cmd
 .tmp_versions/
