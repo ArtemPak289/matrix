@@ -9,6 +9,12 @@
 
 ---
 
+## Basis Lab · optional local demo
+
+Run `python3 demo/server.py` from the repository root on Linux with Python 3.10+ and a C11 compiler (`cc`). Open [127.0.0.1:8211](http://127.0.0.1:8211/). The demo builds into a temporary directory, listens only on the loopback interface and uses no third-party Python packages. Press Ctrl+C to stop it.
+
+Edit a square matrix of size 2 to 4. The page calls the compiled C functions for the inverse, determinant, transpose and square. Results on screen are rounded for display. Hover over a result cell for more digits.
+
 ## 📖 About
 
 `s21_matrix` is a pet project implementing a complete matrix mathematics library in pure C. It provides a clean, well-tested API for all standard linear algebra operations on dynamically allocated matrices of any size — from simple element-wise arithmetic to determinant computation and matrix inversion.
@@ -131,9 +137,9 @@ Unit tests use the [Check](https://libcheck.github.io/check/) framework and vali
 
 ## 🧠 Key Implementation Notes
 
-- **Dynamic allocation** — matrices use `malloc`-allocated `double**` arrays; all functions validate input pointers before touching memory.
-- **Determinant algorithm** — computed via recursive Laplace expansion (cofactor expansion along the first row), which is clear and correct for educational purposes.
-- **Inverse matrix** — computed using the formula `A⁻¹ = (1 / det(A)) × Aᵀ_complements`. Returns error code `2` if `det(A) == 0`.
+- **Dynamic allocation** — matrices use `calloc`-allocated `double**` arrays; all functions validate input pointers before touching memory.
+- **Determinant algorithm** — Gaussian elimination with partial pivoting in O(n³) time and O(n²) extra space. Small matrices use direct formulas.
+- **Inverse matrix** — Gauss-Jordan elimination with partial pivoting on a copy. A zero pivot after row selection returns error code `2`. Supply a separate output matrix.
 - **Floating-point comparison** — `s21_eq_matrix` compares elements with a tolerance of `1e-7` (accurate to 6 decimal places as per the spec).
 - **No external math libraries** — only `<math.h>` for `fabs`.
 

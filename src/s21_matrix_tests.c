@@ -44,9 +44,58 @@ START_TEST(check_matrix_successful_test) {
 }
 END_TEST
 
+START_TEST(fractional_product) {
+  matrix_t a, b, c;
+  s21_create_matrix(1, 2, &a);
+  s21_create_matrix(2, 1, &b);
+  a.matrix[0][0] = 0.25;
+  a.matrix[0][1] = 0.5;
+  b.matrix[0][0] = 2;
+  b.matrix[1][0] = 0.5;
+  ck_assert_int_eq(s21_mult_matrix(&a, &b, &c), OK);
+  ck_assert_double_eq_tol(c.matrix[0][0], 0.75, 1e-12);
+  s21_remove_matrix(&a);
+  s21_remove_matrix(&b);
+  s21_remove_matrix(&c);
+}
+END_TEST
+
+START_TEST(pivot_and_inverse) {
+  matrix_t a, inverse, product;
+  s21_create_matrix(12, 12, &a);
+  for (int i = 0; i < 12; i++) a.matrix[i][(i + 1) % 12] = 2;
+  double det;
+  ck_assert_int_eq(s21_determinant(&a, &det), OK);
+  ck_assert_double_eq(det, -4096);
+  ck_assert_int_eq(s21_inverse_matrix(&a, &inverse), OK);
+  ck_assert_int_eq(s21_mult_matrix(&a, &inverse, &product), OK);
+  for (int i = 0; i < 12; i++)
+    for (int j = 0; j < 12; j++)
+      ck_assert_double_eq_tol(product.matrix[i][j], i == j ? 1. : 0., 1e-12);
+  s21_remove_matrix(&a);
+  s21_remove_matrix(&inverse);
+  s21_remove_matrix(&product);
+}
+END_TEST
+
+START_TEST(invalid_storage) {
+  matrix_t a = {NULL, 2, 2};
+  ck_assert_int_eq(s21_eq_matrix(&a, &a), FAILURE);
+  s21_remove_matrix(&a);
+  s21_create_matrix(2, 2, &a);
+  ck_assert_int_eq(s21_transpose(&a, NULL), INCORRECT_MATRIX);
+  ck_assert_int_eq(s21_minor(&a, -1, 0, &a), INCORRECT_MATRIX);
+  ck_assert_int_eq(s21_determinant(&a, NULL), INCORRECT_MATRIX);
+  s21_remove_matrix(&a);
+}
+END_TEST
+
 Suite *s21_additional_functions_tests(void) {
   Suite *s = suite_create("s21_additional_functions_tests");
   TCase *tc = tcase_create("Core");
+  tcase_add_test(tc, fractional_product);
+  tcase_add_test(tc, pivot_and_inverse);
+  tcase_add_test(tc, invalid_storage);
   tcase_add_test(tc, check_matrix_error_test);
   tcase_add_test(tc, check_matrix_successful_test);
   suite_add_tcase(s, tc);

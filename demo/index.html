@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Basis Lab · Transform a matrix</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header>
+      <strong><i aria-hidden="true">∴</i>Basis Lab</strong
+      ><small>Linear algebra / C11</small>
+    </header>
+    <main>
+      <div class="intro">
+        <h1>Transform a matrix</h1>
+        <p>Edit any cell, then choose the operation to apply to A.</p>
+      </div>
+      <form>
+        <section>
+          <div class="row">
+            <label class="label" for="size">Matrix A</label
+            ><select id="size">
+              <option value="2">2 × 2</option>
+              <option value="3" selected>3 × 3</option>
+              <option value="4">4 × 4</option>
+            </select>
+          </div>
+          <div id="cells" class="grid"></div>
+          <div class="row">
+            <select aria-label="Operation" id="op">
+              <option value="inverse_matrix">Inverse</option>
+              <option value="mult_matrix">Square</option>
+              <option value="transpose">Transpose</option>
+              <option value="determinant">Determinant</option></select
+            ><button type="button" id="reset">Reset</button>
+          </div>
+          <button class="action">Calculate</button>
+        </section>
+        <section class="out">
+          <div class="row">
+            <span class="label">Result</span><b id="symbol"></b>
+          </div>
+          <output class="grid"></output>
+          <div class="row det">
+            <span>Determinant of A</span><b id="det"></b>
+          </div>
+        </section>
+      </form>
+      <p role="alert" id="alert"></p>
+    </main>
+    <footer>
+      <span>s21_matrix · double precision</span
+      ><span>ArtemPak289 / matrix</span>
+    </footer>
+    <script src="/app.js"></script>
+  </body>
+</html>
